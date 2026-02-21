@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import copy
 import logging
+import os
 from pathlib import Path
 from types import MappingProxyType
 from typing import TYPE_CHECKING
@@ -243,7 +244,8 @@ class OCPCalculator(Calculator):
             optimizer=config["optim"],
             identifier="",
             slurm=config.get("slurm", {}),
-            local_rank=config.get("local_rank", 0),
+            # local_rank=config.get("local_rank", "0"),
+            local_rank=os.environ.get("LOCAL_RANK", 0), # jiahang: it makes no sense to use local_rank from config file.
             is_debug=config.get("is_debug", True),
             cpu=cpu,
             amp=config.get("amp", False),
